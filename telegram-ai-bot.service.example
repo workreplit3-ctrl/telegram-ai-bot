@@ -1,0 +1,15 @@
+[Unit]
+Description=Telegram AI bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+WorkingDirectory=/ABSOLUTE/PATH/telegram-ai-bot
+ExecStart=/ABSOLUTE/PATH/telegram-ai-bot/.venv/bin/python /ABSOLUTE/PATH/telegram-ai-bot/bot.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

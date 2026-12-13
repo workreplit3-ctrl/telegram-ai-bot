@@ -1,0 +1,18 @@
+# Replace the app name with the one you choose on Fly.io / in GitHub Actions.
+app = "replace-with-a-unique-bot-name"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  GROQ_MODEL = "openai/gpt-oss-20b"
+  MAX_HISTORY_MESSAGES = "12"
+
+[processes]
+  app = "python bot.py"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "512mb"
